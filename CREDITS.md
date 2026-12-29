@@ -40,7 +40,7 @@ SOFTWARE.
 
 </details>
 
-## PengshengCharge
+## E-Scooter Charging App
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The app places virtual charging points at stores for the demonstration. A pin does not indicate that a store operates a charger.
 

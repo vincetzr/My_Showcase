@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="#refsolver-in-gazebo"><strong>RefSolver in Gazebo</strong></a> &nbsp; · &nbsp;
-  <a href="#pengshengcharge"><strong>PengshengCharge</strong></a>
+  <a href="#e-scooter-charging-app"><strong>E-Scooter Charging App</strong></a>
 </p>
 
 ## RefSolver in Gazebo
@@ -41,7 +41,7 @@ The reward plot excludes trials with solver errors. The other two plots show pos
 
 </details>
 
-## PengshengCharge
+## E-Scooter Charging App
 
 `React` `Leaflet` `Zustand` `Tailwind CSS`
 
@@ -50,12 +50,12 @@ I built a mobile web app in Bahasa Indonesia for e-scooter riders. Before leavin
 **Follow a rider in Jakarta.** A Gesits rider picks the Jalan Lontar stop, opens Scan & Charge and starts a simulated five-minute session. The last screen replays it in 12 seconds.
 
 <p align="center">
-  <a href="assets/pengshengcharge/station.webp"><img width="32%" src="assets/pengshengcharge/station.webp" alt="The Jalan Lontar station shows three of four slots available and lists Gesits as compatible."></a>
-  <a href="assets/pengshengcharge/scan.webp"><img width="32%" src="assets/pengshengcharge/scan.webp" alt="Scan and Charge offers a camera scan or a demo without a QR code."></a>
-  <a href="assets/pengshengcharge/session.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/pengshengcharge/receipt.webp"><img width="32%" src="assets/pengshengcharge/session.gif" alt="Charging progress, energy and running cost, ending with a 2.5 kWh receipt for Rp 4.500."></picture></a>
+  <a href="assets/e-scooter-charging-app/station.webp"><img width="32%" src="assets/e-scooter-charging-app/station.webp" alt="The Jalan Lontar station shows three of four slots available and lists Gesits as compatible."></a>
+  <a href="assets/e-scooter-charging-app/scan.webp"><img width="32%" src="assets/e-scooter-charging-app/scan.webp" alt="Scan and Charge offers a camera scan or a demo without a QR code."></a>
+  <a href="assets/e-scooter-charging-app/session.gif"><picture><source media="(prefers-reduced-motion: reduce)" srcset="assets/e-scooter-charging-app/receipt.webp"><img width="32%" src="assets/e-scooter-charging-app/session.gif" alt="Charging progress, energy and running cost, ending with a 2.5 kWh receipt for Rp 4.500."></picture></a>
 </p>
 
-*The [receipt](assets/pengshengcharge/receipt.webp) shows 2.5 kWh × Rp 1.800/kWh = **Rp 4.500**. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
+*The [receipt](assets/e-scooter-charging-app/receipt.webp) shows 2.5 kWh × Rp 1.800/kWh = **Rp 4.500**. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
 
 I used store locations from OpenStreetMap and simulated the chargers, availability, compatibility and prices. The demo runs without charging hardware or payment processing.
 
@@ -65,8 +65,8 @@ I used store locations from OpenStreetMap and simulated the chargers, availabili
 Riders can switch tabs without losing their scooter or selected stop. I tied each charging session to its starting station so the receipt always names the right stop. The plans screen lets riders compare options without activating a subscription.
 
 <p align="center">
-  <a href="assets/pengshengcharge/account.webp"><img width="38%" src="assets/pengshengcharge/account.webp" alt="Sample Gesits rider profile with a demo wallet and recent charges."></a>
-  <a href="assets/pengshengcharge/plans.webp"><img width="38%" src="assets/pengshengcharge/plans.webp" alt="Harian, Bulanan and Rider Pro plans with example prices and energy limits."></a>
+  <a href="assets/e-scooter-charging-app/account.webp"><img width="38%" src="assets/e-scooter-charging-app/account.webp" alt="Sample Gesits rider profile with a demo wallet and recent charges."></a>
+  <a href="assets/e-scooter-charging-app/plans.webp"><img width="38%" src="assets/e-scooter-charging-app/plans.webp" alt="Harian, Bulanan and Rider Pro plans with example prices and energy limits."></a>
 </p>
 
 </details>
