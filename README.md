@@ -10,11 +10,16 @@
 
 ## RefSolver in Gazebo
 
+I tested how a robot navigates a simulated maze when it’s unsure of its position.
+
+<details>
+<summary><strong>View replay and results</strong></summary>
+
 `ROS 2` `Gazebo` `Python` `TurtleBot3`
 
-I built a ROS 2 bridge and motion controller for [RefSolver](CREDITS.md#refsolver) to drive a simulated TurtleBot3. I logged each decision, the target cell and the robot’s final position to tell planning errors from motion errors.
+I built a ROS 2 bridge and controller to connect [RefSolver](CREDITS.md#refsolver) to a TurtleBot3 in Gazebo. I compared each command with the target cell and the robot’s final position.
 
-**At step 39**, the planner chose north. The motion model simulated a slip to the east. The robot stopped **3.3 mm** from the centre of the eastern cell.
+**Step 39.** The planner chose north, but the model simulated a slip east. The robot stopped **3.3 mm** from the centre of the eastern cell.
 
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/refsolver/step-39.png">
@@ -23,12 +28,7 @@ I built a ROS 2 bridge and motion controller for [RefSolver](CREDITS.md#refsolve
 
 *Navigation1, seed 233 · 5× motion speed with shorter planning pauses · [Watch the full 73-step run](assets/refsolver/seed-233.gif)*
 
-Across **16,121 moves**, the average position error was **4.2 mm**. The robot reached the expected cell on every logged step, yet found a goal in only **78 of 256 trials**. The planner still had to choose a safe route with limited information about the robot’s location.
-
-<details>
-<summary><strong>Compare the 512 navigation trials</strong></summary>
-
-I ran the same 256 random seeds in the planner’s own model and in Gazebo. Each trial allowed up to 180 steps, with 30 seconds of planning per step.
+**512 trials.** I ran the same 256 seeds in each environment, allowing up to 180 steps and 30 seconds of planning per step.
 
 | Outcome | Model only | Gazebo |
 | --- | ---: | ---: |
@@ -36,34 +36,39 @@ I ran the same 256 random seeds in the planner’s own model and in Gazebo. Each
 | Entered a danger zone | 127 | 129 |
 | Solver error | 14 | 18 |
 
-The goal rates differed by 2.7 percentage points. The comparison was inconclusive (Fisher’s exact test, p = 0.569). The motion logs showed zero cell mismatches over 19,435 steps, including steps without movement. These results apply to simulation.
+The robot reached the expected cell on all 19,435 steps, including steps without movement. Across 16,121 moves, average position error was **4.2 mm**. The difference in goal rates was inconclusive (Fisher’s exact test, p = 0.569).
 
 [![Distributions of discounted reward, position error and heading error. The reward comparison excludes trials with solver errors.](assets/refsolver/benchmark.png)](assets/refsolver/benchmark.png)
 
-The reward plot excludes trials with solver errors. The other two plots show position and heading error per move in Gazebo.
-
-</details>
+*The reward comparison excludes trials with solver errors.*
 
 [↑ All projects](#projects)
 
+</details>
+
 ## Urban Traffic Simulator
+
+I’m exploring whether a fully automated city could avoid rush-hour traffic jams.
+
+<details>
+<summary><strong>View simulations and results</strong></summary>
 
 `SUMO` `Python` `JavaScript` `OpenStreetMap`
 
-**My goal is a city without traffic jams, even at rush hour.** I built this simulator to explore a fully automated transport system where every vehicle and traffic light coordinates with the rest of the city.
+Smart street lamps detect queues, signals adjust their timing and cars share braking warnings. District controllers suggest detours while a central controller checks routes across districts.
 
-Imagine a lane closes. Smart street lamps detect a growing queue. Signals adjust their timing, nearby cars share braking warnings and district controllers suggest detours before the queue blocks the next junction. A central controller looks for alternatives across districts.
+**City grid.** During an eight-minute road blockage, the central service, one district controller and one sensor were offline. A neighbouring district could still send detours.
 
-**In a simulated road blockage with control outages, travellers spent 29.5% less time stopped** when every passenger car was connected. Average waiting fell from 60.2 to 42.4 seconds per trip across the network.
+Connecting all passenger cars reduced average time stopped by **29.5%**, from 60.2 to 42.4 seconds per trip. Motorcycles stayed independent. The test measured car connectivity, one part of full automation.
 
 <a href="assets/traffic/connectivity.webp"><picture>
   <source media="(max-width: 540px)" srcset="assets/traffic/connectivity-small.webp">
   <img src="assets/traffic/connectivity.webp" width="100%" alt="Average time stopped per trip fell from 60.2 seconds with no connected cars to 53.2 at 30% connectivity, 47.5 at 60% and 42.4 at 100%.">
 </picture></a>
 
-*11,000 simulated trips per setting. This test covered one part of full automation. Passenger cars could receive advice, while motorcycles operated independently.*
+Across ten matched schedules (11,000 trips per setting), mean trip time fell from 548.6 to 529.5 seconds. Hard braking rose slightly. On clear roads, waiting stayed close to 28 seconds at every connectivity level.
 
-**In a separate Jakarta simulation**, I tested a different idea. At Bundaran HI, a single car could reserve the whole merge. Letting vehicles enter separate open lanes together raised the number entering in five minutes from **50 to 111**. The average number waiting fell from **46.6 to 8.8**.
+**Jakarta.** At Bundaran HI, I let cars enter separate open lanes together. In five minutes, entries rose from **50 to 111** and the average number waiting fell from 46.6 to 8.8.
 
 <a href="assets/traffic/roundabout.gif"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/traffic/results.webp">
@@ -72,14 +77,7 @@ Imagine a lane closes. Smart street lamps detect a growing queue. Signals adjust
 
 *Last 20 seconds at 1.25× · Orange means stopped, green means moving · [Final frame](assets/traffic/results.webp) · Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)*
 
-<details>
-<summary><strong>How I tested the network and the junction</strong></summary>
-
-**City grid.** I replayed the same ten schedules at four levels of passenger-car connectivity. Each schedule contained 1,100 trips. A vehicle blocked a road for eight minutes while the central service, one district controller and one roadside sensor were offline. A neighbouring district could still issue detours.
-
-Connecting every passenger car reduced average waiting in all ten comparisons. The average trip took **529.5 seconds**, down from **548.6**. Cars still stopped, and the network saw slightly more hard braking per 100 vehicle-km. In a separate clear-road test, waiting stayed close to 28 seconds at every connectivity level.
-
-**Jakarta.** I modelled 9,842 road sections between Monas and Senayan. Both roundabout tests started at 08:00 with 4,275 vehicles, weekday demand, random seed 563 and no incidents.
+Both runs started at 08:00 with 4,275 vehicles on 9,842 road sections, weekday demand, seed 563 and no incidents.
 
 | Measure | Original | Parallel entry |
 | --- | ---: | ---: |
@@ -88,19 +86,24 @@ Connecting every passenger car reduced average waiting in all ten comparisons. T
 | Entries at Bundaran HI in 15 min | 153 | 323 |
 | Completed trips across the network in 15 min | 12,706 | 12,855 |
 
-The shorter queue was a local result. The network completed **19 fewer trips** after five minutes and **149 more** after fifteen. One pair of runs cannot establish a citywide improvement.
-
-</details>
+The shorter queue was a local result. The network completed 19 fewer trips after five minutes and 149 more after fifteen.
 
 [↑ All projects](#projects)
 
+</details>
+
 ## E-Scooter Charging App
+
+Riders can find a compatible charger and track a simulated charge from scan to receipt.
+
+<details>
+<summary><strong>View app walkthrough</strong></summary>
 
 `React` `Leaflet` `Zustand` `Tailwind CSS`
 
-I built a mobile web app in Bahasa Indonesia that lets riders check whether a charger fits their scooter, see how many slots are free and compare prices per kWh.
+I built this mobile web app in Bahasa Indonesia for riders in Jakarta. The demo uses real store locations and simulated chargers, availability and prices.
 
-A Gesits rider in Jakarta picks the Jalan Lontar stop and opens Scan & Charge. The third screen replays **five minutes of charging in 12 seconds**.
+**Scan & Charge.** A Gesits rider chooses Jalan Lontar. The last screen shows five minutes of charging in 12 seconds.
 
 <p align="center">
   <a href="assets/e-scooter-charging-app/station.webp"><img width="32%" src="assets/e-scooter-charging-app/station.webp" alt="The Jalan Lontar station shows three of four slots available and lists Gesits as compatible."></a>
@@ -110,27 +113,25 @@ A Gesits rider in Jakarta picks the Jalan Lontar stop and opens Scan & Charge. T
 
 *The [receipt](assets/e-scooter-charging-app/receipt.webp) shows 2.5 kWh × Rp 1.800/kWh = **Rp 4.500**. Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).*
 
-The demo uses real store locations. I simulated the chargers, availability and prices. No payment or charging hardware is involved.
-
-<details>
-<summary><strong>Explore the scooter profile and charging plans</strong></summary>
-
-Riders can switch tabs without losing their scooter or selected stop. I tied each charging session to its starting station so the receipt always names the right stop. The plans screen lets riders compare options without activating a subscription.
+**Profile and plans.** Riders can switch tabs without losing their selected scooter or stop. Each receipt stays linked to the original station. Plans are for comparison only.
 
 <p align="center">
   <a href="assets/e-scooter-charging-app/account.webp"><img width="38%" src="assets/e-scooter-charging-app/account.webp" alt="Sample Gesits rider profile with a demo wallet and recent charges."></a>
   <a href="assets/e-scooter-charging-app/plans.webp"><img width="38%" src="assets/e-scooter-charging-app/plans.webp" alt="Harian, Bulanan and Rider Pro plans with example prices and energy limits."></a>
 </p>
 
-</details>
-
 [↑ All projects](#projects)
+
+</details>
 
 ## Audiobook Generator
 
-`WebAssembly` `Web Workers` `IndexedDB` `Text-to-speech`
+Turn PDFs, Word documents and notes into audiobooks on your device.
 
-I built a browser app that turns PDFs, Word documents and notes into narrated chapters on the reader’s device. Readers can correct the text, choose a voice and start listening while the app narrates the rest of the chapter.
+<details>
+<summary><strong>Listen to a sample</strong></summary>
+
+`WebAssembly` `Web Workers` `IndexedDB` `Text-to-speech`
 
 **[Listen to Alice’s Adventures in Wonderland](assets/audiobook/alice.mp3?raw=true)** · 39 seconds · MP3 · Hadley, a synthetic voice
 
@@ -139,18 +140,15 @@ I built a browser app that turns PDFs, Word documents and notes into narrated ch
   <a href="assets/audiobook/mobile.webp"><img width="40%" src="assets/audiobook/mobile.webp" alt="The mobile reader with playback speed, 15-second skips, a sleep timer and a bookmark button."></a>
 </p>
 
-*The underline follows the narration. Readers can jump to any line or save a single MP3 with chapter marks.*
+*Choose a voice, edit the text and start listening while the rest of the chapter loads.*
 
-<details>
-<summary><strong>How the reader follows speech and resumes long books</strong></summary>
+**Read along.** The voice model returns audio without word timestamps. I used pauses and estimated word lengths to time the underline and let readers jump to any line.
 
-The voice model returns sound without word timestamps. I matched pauses in the audio to breaks in the text, then estimated each word’s duration between those pauses. The underline and line selection use those estimates.
-
-The browser saves each finished section, its audio and the reader’s position locally. If conversion stops, it resumes from the last finished section. Readers can export individual chapters or a ZIP with a playlist.
-
-</details>
+**Resume and export.** The browser saves each finished section, its audio and the reader’s place. If conversion stops, it resumes from the last finished section. Readers can export a single MP3 with chapter marks, individual chapters or a ZIP with a playlist.
 
 [↑ All projects](#projects)
+
+</details>
 
 ---
 
