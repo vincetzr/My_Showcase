@@ -42,7 +42,13 @@ SOFTWARE.
 
 ## Traffic simulation
 
-The map uses data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) from the [JakSim extract](https://github.com/alexandephilia/JakSim/blob/e3985e71266cfe8767d741f878751410de3b1711/public/data/jakpus.json.gz), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The vehicles, roadside sensors, demand and control decisions are simulated.
+**Connected passenger cars.** The chart uses the revised [Eclipse SUMO](https://sumo.dlr.de/) simulations on a synthetic 5 × 5 km grid. The route illustration shows how a detour works. It is separate from the Jakarta replay.
+
+I used the same ten traffic schedules (seeds 101–110) for each connection level. The comparison covers 11,000 scheduled trips per setting, including motorcycles. The grid used traffic-responsive signals, local backup routing and speed advice for groups of connected cars. At 100%, every passenger car could receive advice. Motorcycles remained independent.
+
+Waiting time counts seconds spent stopped, excluding scheduled stops. I averaged the ten run means for each setting and calculated the 29.5% reduction before rounding. The comparison with clear roads uses the separate normal-traffic runs at 0%, 60% and 100% connectivity.
+
+**Jakarta roundabout.** The map uses data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) from the [JakSim extract](https://github.com/alexandephilia/JakSim/blob/e3985e71266cfe8767d741f878751410de3b1711/public/data/jakpus.json.gz), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The vehicles, roadside sensors, demand and control decisions are simulated.
 
 The replay shows the final 20 seconds of two five-minute simulations, with positions interpolated between one-second samples. The counters start at 08:00, exclude vehicles already on the roundabout and count entries from Thamrin and Sudirman. A vehicle travelling below 0.1 m/s counts as stopped.
 

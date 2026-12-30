@@ -48,11 +48,22 @@ The reward plot excludes trials with solver errors. The other two plots show pos
 
 ## Urban Traffic Simulator
 
-`JavaScript` `Canvas` `OpenStreetMap`
+`SUMO` `Python` `JavaScript` `OpenStreetMap`
 
-Why did traffic back up on Sudirman while the roundabout ahead was almost empty? In my Jakarta simulation, one driver could reserve the entire merge. I changed the controller so cars from the same approach can enter together when their paths stay separate and each has an open lane.
+**My goal is a city without traffic jams, even at rush hour.** I built this simulator to explore a fully automated transport system where every vehicle and traffic light coordinates with the rest of the city.
 
-At Bundaran HI, **111 vehicles entered in five minutes, up from 50**. The average number stopped on the two approaches fell from **46.6 to 8.8**.
+Imagine a lane closes. Smart street lamps detect a growing queue. Signals adjust their timing, nearby cars share braking warnings and district controllers suggest detours before the queue blocks the next junction. A central controller looks for alternatives across districts.
+
+**In a simulated road blockage with control outages, travellers spent 29.5% less time stopped** when every passenger car was connected. Average waiting fell from 60.2 to 42.4 seconds per trip across the network.
+
+<a href="assets/traffic/connectivity.webp"><picture>
+  <source media="(max-width: 540px)" srcset="assets/traffic/connectivity-small.webp">
+  <img src="assets/traffic/connectivity.webp" width="100%" alt="Average time stopped per trip fell from 60.2 seconds with no connected cars to 53.2 at 30% connectivity, 47.5 at 60% and 42.4 at 100%.">
+</picture></a>
+
+*11,000 simulated trips per setting. This test covered one part of full automation. Passenger cars could receive advice, while motorcycles operated independently.*
+
+**In a separate Jakarta simulation**, I tested a different idea. At Bundaran HI, a single car could reserve the whole merge. Letting vehicles enter separate open lanes together raised the number entering in five minutes from **50 to 111**. The average number waiting fell from **46.6 to 8.8**.
 
 <a href="assets/traffic/roundabout.gif"><picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="assets/traffic/results.webp">
@@ -62,9 +73,13 @@ At Bundaran HI, **111 vehicles entered in five minutes, up from 50**. The averag
 *Last 20 seconds at 1.25× · Orange means stopped, green means moving · [Final frame](assets/traffic/results.webp) · Map © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)*
 
 <details>
-<summary><strong>Compare the junction with the wider network</strong></summary>
+<summary><strong>How I tested the network and the junction</strong></summary>
 
-I started both runs at 08:00 with the same **4,275 vehicles**, weekday demand, random seed 563 and no incidents. The counts below come from the simulation.
+**City grid.** I replayed the same ten schedules at four levels of passenger-car connectivity. Each schedule contained 1,100 trips. A vehicle blocked a road for eight minutes while the central service, one district controller and one roadside sensor were offline. A neighbouring district could still issue detours.
+
+Connecting every passenger car reduced average waiting in all ten comparisons. The average trip took **529.5 seconds**, down from **548.6**. Cars still stopped, and the network saw slightly more hard braking per 100 vehicle-km. In a separate clear-road test, waiting stayed close to 28 seconds at every connectivity level.
+
+**Jakarta.** I modelled 9,842 road sections between Monas and Senayan. Both roundabout tests started at 08:00 with 4,275 vehicles, weekday demand, random seed 563 and no incidents.
 
 | Measure | Original | Parallel entry |
 | --- | ---: | ---: |
@@ -74,8 +89,6 @@ I started both runs at 08:00 with the same **4,275 vehicles**, weekday demand, r
 | Completed trips across the network in 15 min | 12,706 | 12,855 |
 
 The shorter queue was a local result. The network completed **19 fewer trips** after five minutes and **149 more** after fifteen. One pair of runs cannot establish a citywide improvement.
-
-I modelled 9,842 road sections between Monas and Senayan. Smart street lamps report queues, junction controllers manage conflicting movements, and four district centres share incident reports with a central controller. Each vehicle can still brake if a controller goes offline.
 
 </details>
 
