@@ -40,11 +40,23 @@ SOFTWARE.
 
 </details>
 
+## Traffic simulation
+
+The map uses data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) from the [JakSim extract](https://github.com/alexandephilia/JakSim/blob/e3985e71266cfe8767d741f878751410de3b1711/public/data/jakpus.json.gz), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The vehicles, roadside sensors, demand and control decisions are simulated.
+
+The replay shows the final 20 seconds of two five-minute simulations, with positions interpolated between one-second samples. The counters start at 08:00, exclude vehicles already on the roundabout and count entries from Thamrin and Sudirman. A vehicle travelling below 0.1 m/s counts as stopped.
+
 ## E-Scooter Charging App
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), available under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). The app places virtual charging points at stores for the demonstration. A pin does not indicate that a store operates a charger.
 
 The screens use a sample profile, licence plate, balance, charging history and plans. Store names and brand marks belong to their respective owners.
+
+## Audiobook sample
+
+The reading comes from “Down the Rabbit-Hole” in Lewis Carroll’s *Alice’s Adventures in Wonderland* (1865). The original English text is in the public domain. The app generated the narration with the synthetic Hadley voice from [Gradium’s Phonon 31M](https://huggingface.co/gradium/phonon-31m-en). The waveform on the project card shows the amplitude of the recorded sample over time.
+
+The 39-second MP3 and the silent screen recording are separate excerpts. The recording demonstrates estimated word timing in the reader.
 
 ## Reuse
 
